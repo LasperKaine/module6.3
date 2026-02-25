@@ -30,7 +30,7 @@ public class VirtualPetView extends Application {
         canvas = new Canvas(WIDTH, HEIGHT);
         gc = canvas.getGraphicsContext2D();
 
-        // Mouse events
+        // Hiiren liikkeet
         canvas.setOnMouseMoved(event -> controller.setTarget(event.getX(), event.getY()));
         canvas.setOnMouseExited(event -> controller.stopPet());
 
@@ -41,7 +41,7 @@ public class VirtualPetView extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        // Animation loop
+        // Animaation looppi
         AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {

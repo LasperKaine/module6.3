@@ -9,7 +9,7 @@ public class PetController {
 
     public PetController(VirtualPetView view) {
         this.view = view;
-        this.pet = new Pet(50, 50); // starting position
+        this.pet = new Pet(50, 50); // lähtö kohta
     }
 
     public Pet getPet() {
@@ -17,7 +17,7 @@ public class PetController {
     }
 
     public void update() {
-        pet.moveTowardsTarget(2); // speed in pixels per frame
+        pet.moveTowardsTarget(2); // nopeus
         view.updateCanvas(pet.getX(), pet.getY());
     }
 
