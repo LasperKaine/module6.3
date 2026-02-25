@@ -1,14 +1,11 @@
 package model;
 
-/**
- * Model: stores current position and target and moves toward target with fixed speed.
- */
 public class Pet {
     private double x;
     private double y;
     private double targetX;
     private double targetY;
-    private static final double SPEED = 2.5; // pixels per frame
+    private boolean moving = false;
 
     public Pet(double startX, double startY) {
         this.x = startX;
@@ -17,47 +14,34 @@ public class Pet {
         this.targetY = startY;
     }
 
-    public synchronized double getX() {
-        return x;
+    public void setTarget(double targetX, double targetY) {
+        this.targetX = targetX;
+        this.targetY = targetY;
+        moving = true;
     }
 
-    public synchronized double getY() {
-        return y;
+    public void stopMoving() {
+        moving = false;
     }
 
-    public synchronized void setTarget(double tx, double ty) {
-        this.targetX = tx;
-        this.targetY = ty;
-    }
+    public void moveTowardsTarget(double speed) {
+        if (!moving) return;
 
-    /**
-     * Move towards the target by at most SPEED pixels.
-     * Must be called periodically (e.g. from a background thread).
-     *
-     * @return true if still moving (not yet reached target), false if reached target
-     */
-    public synchronized boolean moveTowardsTarget() {
         double dx = targetX - x;
         double dy = targetY - y;
-        double dist = Math.hypot(dx, dy);
+        double distance = Math.sqrt(dx*dx + dy*dy);
 
-        if (dist <= SPEED || dist == 0.0) {
-            // Reached or very close
+        if (distance < speed) {
             x = targetX;
             y = targetY;
-            return false;
+            moving = false;
+            return;
         }
 
-        // Normalize and step
-        x += SPEED * dx / dist;
-        y += SPEED * dy / dist;
-        return true;
+        x += dx / distance * speed;
+        y += dy / distance * speed;
     }
 
-    public synchronized void setPosition(double px, double py) {
-        this.x = px;
-        this.y = py;
-        this.targetX = px;
-        this.targetY = py;
-    }
+    public double getX() { return x; }
+    public double getY() { return y; }
 }
